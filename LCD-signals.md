@@ -1,0 +1,5 @@
+This 320x240 display has no controller. It has 240 lines to refresh at least 60 times per second. I tried 60 to 70 per second, and did not notice any difference in image quality.
+
+So going with 60hz refresh gives us one row every 69 microseconds. I set TIMER2 to interrupt for each line. To do a line, write 4 pixels to the data lines, raise CL2, then lower CL2 to latch the pixels. Do this 80 times to write all 320 pixels into the column buffer. Then raise and lower CL1 to latch the pixels and get the pixels into the screen. On the first line of the display, raise and hold FLM (first line marker) while toggling CL1.
+
+In my code, the line refresh keeps track of the character row (0 to 11) in the font table. It gets the 8 bit character from RAM and looks up the pixel data in the table. Then it sends two 4-bit nybbles to the row buffer. This happens 40 times for the 40 characters.

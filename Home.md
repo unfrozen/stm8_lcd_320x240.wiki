@@ -13,3 +13,4 @@ The "fontedit" tool is not mine. I have included it for your convenience.
 Questions and comments welcome. I am also available for software projects.
 
 email: richard@hodges.org
+![Example display](http://www.hodges.org/rh/stm8/lib_graphic/lcd_320x240_sm.jpeg)
